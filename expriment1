@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <std.h>
+
+struct Student
+{
+    char PRN[20];
+    char name[50];
+    int marks;
+    float CGPA;
+};
+
+int main()
+{
+    struct Student s[10] = {
+        {"25PMC002", "Salon", 560, 8.1},
+        {"25PMC035", "Sayali", 350, 5.2},
+        {"25PMC069", "Prasad", 700, 9.2}
+    };
+
+    int i, n = 3;
+    float sum = 0;
+
+    printf("Students having CGPA greater than 7:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        if(s[i].CGPA > 7.0)
+            printf("%s %s %d %.1f\n",
+            s[i].PRN, s[i].name, s[i].marks, s[i].CGPA);
+    }
+
+    printf("\nStudents having marks less than 600:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        if(s[i].marks < 600)
+            printf("%s %s %d %.1f\n",
+            s[i].PRN, s[i].name, s[i].marks, s[i].CGPA);
+    }
+
+    printf("\nEnter Anil's PRN: ");
+    scanf("%19s", s[n].PRN);
+
+    printf("Enter Anil's marks: ");
+    scanf("%d", &s[n].marks);
+
+    printf("Enter Anil's CGPA: ");
+    scanf("%f", &s[n].CGPA);
+
+    strcpy(s[n].name, "Anil");
+
+    printf("\nAnil's Total Marks = %d\n", s[n].marks);
+
+    n++;
+
+    for(i = 0; i < n; i++)
+        sum = sum + s[i].CGPA;
+
+    printf("Average CGPA = %.2f\n", sum / n);
+
+    return 0;
+}
